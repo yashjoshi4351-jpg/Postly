@@ -1,5 +1,6 @@
 # Postly
-A clean, classic publishing platform for reading and sharing stories and essays, built with async FastAPI, SQLAlchemy, JWT authentication, and a vanilla JS frontend.
+
+A clean, classic publishing platform for reading and sharing stories and essays, built with async FastAPI, SQLAlchemy, JWT authentication, and a vanilla JavaScript editorial frontend.
 
 ---
 
@@ -79,12 +80,12 @@ Create a `.env` file in the project root with your JWT and SMTP settings:
 ```env
 # JWT Configuration
 secret_key=your-strong-random-secret-key
-algorithm=your-algorithm
-expire_min=expire-time
+algorithm=HS256
+expire_min=30
 
 # SMTP Email Configuration (for password reset emails)
-MAIL_SERVER=your-server
-MAIL_PORT=your-mail-port
+MAIL_SERVER=smtp.example.com
+MAIL_PORT=587
 MAIL_USERNAME=your-smtp-username
 MAIL_PASSWORD=your-smtp-password
 MAIL_FROM=noreply@example.com

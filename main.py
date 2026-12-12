@@ -11,6 +11,10 @@ from auth import CurrentUser
 from dotenv import load_dotenv
 from routers import user, post
 
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     async with engine.begin() as conn:
@@ -37,3 +41,13 @@ async def home(db: Annotated[AsyncSession, Depends(get_db)]):
     posts = result.scalars().all()
 
     return posts
+
+FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
+
+
+@app.get("/reset-password", include_in_schema=False)
+async def serve_reset_password():
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
