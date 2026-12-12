@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Postly &mdash; Classic Stories &amp; Essays</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="masthead" id="site-masthead">
+        <div class="container masthead-inner">
+          <a href="#feed" class="brand" id="brand-link">
+            <span class="brand-mark" aria-hidden="true">P</span>
+            <span class="brand-copy">
+              <span class="brand-name">Postly</span>
+              <span class="brand-tagline">Stories &amp; Essays</span>
+            </span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Primary navigation">
+            <a href="#feed" class="nav-link active" data-nav="feed">Home</a>
+            <a href="#authors" class="nav-link" data-nav="authors">Authors</a>
+            <a href="#account" class="nav-link hidden" data-nav="account" id="nav-account">My Account</a>
+          </nav>
+
+          <div class="masthead-actions" id="masthead-actions"></div>
+        </div>
+        <div class="reading-progress" id="reading-progress" aria-hidden="true">
+          <div class="reading-progress-fill" id="reading-progress-fill"></div>
+        </div>
+      </header>
+
+      <main class="container page-main" id="app-main" aria-live="polite"></main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p class="footer-note">
+            <span class="footer-ornament" aria-hidden="true">&#10022;</span>
+            Postly &mdash; A quiet, classic place to read and share writing.
+          </p>
+          <p class="footer-copy">&copy; <span id="footer-year"></span> Postly</p>
+        </div>
+      </footer>
+    </div>
+
+    <div
+      class="modal-backdrop hidden"
+      id="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-dialog" id="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <p class="modal-subtitle hidden" id="modal-subtitle"></p>
+          </div>
+          <button type="button" class="close-btn" id="modal-close-btn" aria-label="Close dialog">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
