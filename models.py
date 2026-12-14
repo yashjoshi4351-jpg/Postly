@@ -31,7 +31,7 @@ class Post(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index = True)
     title: Mapped[str] = mapped_column(String, nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable = False)
-    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), index = True, ondelete="CASCADE")
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id",ondelete="CASCADE"), index = True)
     date_posted: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda:datetime.now(UTC)
@@ -43,7 +43,7 @@ class PasswordResetToken(Base):
     __tablename__ = "password_reset_tokens"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index = True)
-    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"),   nullable=False,ondelete="CASCADE")
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id",ondelete="CASCADE"),   nullable=False)
     token_hash: Mapped[str] =mapped_column(String(64), unique=True, nullable=False)
     expires_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
