@@ -1,11 +1,20 @@
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker 
 from sqlalchemy.orm import DeclarativeBase
+from dotenv import load_dotenv
+import os
 
-database_url = "sqlite+aiosqlite:///.postly"
+load_dotenv()
+
+database_url = os.getenv("DATABASE_URL")
 
 engine = create_async_engine(
     database_url,
-    connect_args={"check_same_thread": False}
+    pool_pre_ping=True,
+    connect_args={
+        "ssl": "require",
+        "statement_cache_size": 0,
+        "prepared_statement_cache_size": 0,
+    },
 )
 
 sessionLocal = async_sessionmaker(
